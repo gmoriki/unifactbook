@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* ── Color Tokens ── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-elevated: var(--elevated);
+
+  /* ── Status Colors ── */
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
+  --color-info-foreground: var(--info-foreground);
+  --color-destructive-light: var(--destructive-light);
+
+  /* ── Chart Colors ── */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  /* ── Badge Colors ── */
+  --color-badge-kokuritsu-bg: var(--badge-kokuritsu-bg);
+  --color-badge-kokuritsu-text: var(--badge-kokuritsu-text);
+  --color-badge-kokuritsu-border: var(--badge-kokuritsu-border);
+  --color-badge-kouritsu-bg: var(--badge-kouritsu-bg);
+  --color-badge-kouritsu-text: var(--badge-kouritsu-text);
+  --color-badge-kouritsu-border: var(--badge-kouritsu-border);
+  --color-badge-shiritsu-bg: var(--badge-shiritsu-bg);
+  --color-badge-shiritsu-text: var(--badge-shiritsu-text);
+  --color-badge-shiritsu-border: var(--badge-shiritsu-border);
+
+  /* ── Sidebar ── */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-active: var(--sidebar-active-bg);
+  --color-sidebar-hover: var(--sidebar-hover-bg);
+
+  /* ── Foreground Hierarchy ── */
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  /* ── Typography ── */
+  --font-sans: var(--font-noto-sans-jp);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-noto-sans-jp);
+
+  /* ── Radius ── */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ═══════════════════════════════════
+   LIGHT MODE (Default)
+   ═══════════════════════════════════ */
+
+:root {
+  /* ── Background Hierarchy ── */
+  --background: oklch(0.98 0.001 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.02 260);
+  --elevated: oklch(0.96 0.003 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.02 260);
+  --muted: oklch(0.94 0.005 260);
+  --border: oklch(0.90 0.006 260);
+  --input: oklch(1 0 0);
+
+  /* ── Text Hierarchy ── */
+  --foreground: oklch(0.12 0.02 260);
+  --muted-foreground: oklch(0.45 0.02 260);
+  --foreground-muted: oklch(0.45 0.02 260);
+  --foreground-subtle: oklch(0.65 0.02 260);
+
+  /* ── Primary ── */
+  --primary: oklch(0.55 0.20 264);
+  --primary-light: oklch(0.70 0.14 264);
+  --primary-foreground: oklch(1 0 0);
+
+  /* ── Accent (shadcn convention: subtle hover background) ── */
+  --accent: oklch(0.96 0.005 260);
+  --accent-foreground: oklch(0.12 0.02 260);
+
+  /* ── Status: Success ── */
+  --success: oklch(0.65 0.18 150);
+  --success-light: oklch(0.80 0.10 150);
+  --success-foreground: oklch(0.30 0.14 150);
+
+  /* ── Status: Warning ── */
+  --warning: oklch(0.72 0.18 70);
+  --warning-light: oklch(0.90 0.10 70);
+  --warning-foreground: oklch(0.35 0.16 70);
+
+  /* ── Status: Destructive ── */
+  --destructive: oklch(0.58 0.24 30);
+  --destructive-light: oklch(0.82 0.12 30);
+  --destructive-foreground: oklch(0.25 0.18 30);
+
+  /* ── Status: Info ── */
+  --info: oklch(0.60 0.16 200);
+  --info-light: oklch(0.85 0.08 200);
+  --info-foreground: oklch(0.28 0.12 200);
+
+  /* ── Ring ── */
+  --ring: oklch(0.55 0.20 264);
+
+  /* ── Chart Colors (Triadic Harmony) ── */
+  --chart-1: oklch(0.60 0.20 264);
+  --chart-2: oklch(0.65 0.18 150);
+  --chart-3: oklch(0.70 0.18 30);
+  --chart-4: oklch(0.72 0.16 70);
+  --chart-5: oklch(0.62 0.16 200);
+  --chart-6: oklch(0.58 0.16 300);
+  --chart-grid: oklch(0.90 0.006 260);
+  --chart-grid-dark: oklch(0.85 0.006 260);
+  --chart-axis-text: oklch(0.45 0.02 260);
+  --chart-axis-line: oklch(0.88 0.005 260);
+
+  /* ── Badge: 国立 (National) ── */
+  --badge-kokuritsu-bg: oklch(0.92 0.08 264);
+  --badge-kokuritsu-text: oklch(0.35 0.14 264);
+  --badge-kokuritsu-border: oklch(0.70 0.12 264);
+
+  /* ── Badge: 公立 (Public) ── */
+  --badge-kouritsu-bg: oklch(0.93 0.08 160);
+  --badge-kouritsu-text: oklch(0.32 0.14 160);
+  --badge-kouritsu-border: oklch(0.68 0.12 160);
+
+  /* ── Badge: 私立 (Private) ── */
+  --badge-shiritsu-bg: oklch(0.94 0.06 290);
+  --badge-shiritsu-text: oklch(0.38 0.12 290);
+  --badge-shiritsu-border: oklch(0.72 0.10 290);
+
+  /* ── Sidebar ── */
+  --sidebar: oklch(0.93 0.008 260);
+  --sidebar-foreground: oklch(0.12 0.02 260);
+  --sidebar-primary: oklch(0.55 0.20 264);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.52 0.18 240);
+  --sidebar-accent-foreground: oklch(0.25 0.10 264);
+  --sidebar-border: oklch(0.88 0.008 260);
+  --sidebar-ring: oklch(0.55 0.20 264);
+  --sidebar-active-bg: oklch(0.88 0.012 264);
+  --sidebar-hover-bg: oklch(0.96 0.006 260);
+
+  /* ── Spacing System (8px base) ── */
+  --spacing-card-padding: 1rem;
+  --spacing-card-padding-lg: 1.5rem;
+  --spacing-section-gap: 1.5rem;
+  --spacing-macro: 2rem;
+  --spacing-page-margin: 1.5rem;
+
+  /* ── Typography Scale ── */
+  --text-display: 2rem;
+  --text-h1: 1.75rem;
+  --text-h2: 1.375rem;
+  --text-h3: 1rem;
+  --text-h4: 0.875rem;
+  --text-body: 0.875rem;
+  --text-small: 0.8125rem;
+  --text-xs: 0.75rem;
+
+  --leading-display: 1.2;
+  --leading-h1: 1.3;
+  --leading-h2: 1.4;
+  --leading-h3: 1.4;
+  --leading-h4: 1.5;
+  --leading-body: 1.6;
+  --leading-small: 1.5;
+  --leading-xs: 1.4;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+
+  /* ── Radius ── */
+  --radius: 0.75rem;
+}
+
+/* ═══════════════════════════════════
+   DARK MODE (Colored, not grayscale)
+   ═══════════════════════════════════ */
+
+.dark {
+  /* ── Background Hierarchy ── */
+  --background: oklch(0.15 0 0);
+  --card: oklch(0.22 0 0);
+  --card-foreground: oklch(0.96 0.01 260);
+  --elevated: oklch(0.28 0 0);
+  --popover: oklch(0.22 0 0);
+  --popover-foreground: oklch(0.96 0.01 260);
+  --muted: oklch(0.25 0 0);
+  --border: oklch(0.35 0 0 / 50%);
+  --input: oklch(0.20 0 0);
+
+  /* ── Text Hierarchy ── */
+  --foreground: oklch(0.96 0.01 260);
+  --muted-foreground: oklch(0.70 0.01 260);
+  --foreground-muted: oklch(0.70 0.01 260);
+  --foreground-subtle: oklch(0.55 0.01 260);
+
+  /* ── Primary (Colored!) ── */
+  --primary: oklch(0.72 0.18 264);
+  --primary-light: oklch(0.82 0.12 264);
+  --primary-foreground: oklch(0.15 0 0);
+
+  /* ── Accent (shadcn convention: subtle hover background) ── */
+  --accent: oklch(0.25 0.005 260);
+  --accent-foreground: oklch(0.96 0.01 260);
+
+  /* ── Status (Colored!) ── */
+  --success: oklch(0.68 0.16 150);
+  --success-light: oklch(0.45 0.12 150);
+  --success-foreground: oklch(0.88 0.08 150);
+
+  --warning: oklch(0.75 0.16 70);
+  --warning-light: oklch(0.48 0.14 70);
+  --warning-foreground: oklch(0.90 0.10 70);
+
+  --destructive: oklch(0.70 0.22 30);
+  --destructive-light: oklch(0.45 0.18 30);
+  --destructive-foreground: oklch(0.92 0.14 30);
+
+  --info: oklch(0.75 0.14 200);
+  --info-light: oklch(0.48 0.10 200);
+  --info-foreground: oklch(0.90 0.08 200);
+
+  /* ── Ring ── */
+  --ring: oklch(0.72 0.18 264);
+
+  /* ── Chart Colors (Lighter for dark bg) ── */
+  --chart-1: oklch(0.70 0.18 264);
+  --chart-2: oklch(0.72 0.16 150);
+  --chart-3: oklch(0.75 0.16 30);
+  --chart-4: oklch(0.78 0.14 70);
+  --chart-5: oklch(0.73 0.14 200);
+  --chart-6: oklch(0.68 0.14 300);
+  --chart-grid: oklch(0.30 0.005 260);
+  --chart-grid-dark: oklch(0.40 0.005 260);
+  --chart-axis-text: oklch(0.65 0.01 260);
+  --chart-axis-line: oklch(0.25 0.005 260);
+
+  /* ── Badge Dark Mode ── */
+  --badge-kokuritsu-bg: oklch(0.32 0.08 264);
+  --badge-kokuritsu-text: oklch(0.85 0.10 264);
+  --badge-kokuritsu-border: oklch(0.50 0.10 264);
+
+  --badge-kouritsu-bg: oklch(0.30 0.08 160);
+  --badge-kouritsu-text: oklch(0.80 0.10 160);
+  --badge-kouritsu-border: oklch(0.48 0.10 160);
+
+  --badge-shiritsu-bg: oklch(0.34 0.06 290);
+  --badge-shiritsu-text: oklch(0.88 0.08 290);
+  --badge-shiritsu-border: oklch(0.52 0.08 290);
+
+  /* ── Sidebar Dark ── */
+  --sidebar: oklch(0.18 0 0);
+  --sidebar-foreground: oklch(0.96 0.01 260);
+  --sidebar-primary: oklch(0.72 0.18 264);
+  --sidebar-primary-foreground: oklch(0.15 0 0);
+  --sidebar-accent: oklch(0.70 0.16 240);
+  --sidebar-accent-foreground: oklch(0.12 0 0);
+  --sidebar-border: oklch(0.30 0 0);
+  --sidebar-ring: oklch(0.72 0.18 264);
+  --sidebar-active-bg: oklch(0.28 0.015 264);
+  --sidebar-hover-bg: oklch(0.22 0.005 260);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    font-feature-settings: "palt";
+  }
+}
